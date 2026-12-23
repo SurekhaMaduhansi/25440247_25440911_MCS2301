@@ -7,19 +7,19 @@
 1 + 2 * 3 ^ 2 - 8 / 4
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\01_arithmetic.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+(- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
+[PASS] expected: (- (+ 1 (* 2 (^ 3 2))) (/ 8 4))
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py check tests/public\01_arithmetic.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: OK
+OK
+[PASS] expected: OK
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py run tests/public\01_arithmetic.ml --scope=static
-NOT IMPLEMENTED: parser not implemented yet
+NOT IMPLEMENTED: interpreter not implemented yet
 [FAIL] expected: 17
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py run tests/public\01_arithmetic.ml --scope=dynamic
-NOT IMPLEMENTED: parser not implemented yet
+NOT IMPLEMENTED: interpreter not implemented yet
 [FAIL] expected: 17
 
 === tests/public\02_let_if.ml
@@ -32,19 +32,19 @@ let x = 5 in
 if x < 10 and not (x == 3) then x * 2 else 0
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\02_let_if.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+(let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
+[PASS] expected: (let x 5 (if (and (< x 10) (not (== x 3))) (* x 2) 0))
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py check tests/public\02_let_if.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: OK
+OK
+[PASS] expected: OK
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py run tests/public\02_let_if.ml --scope=static
-NOT IMPLEMENTED: parser not implemented yet
+NOT IMPLEMENTED: interpreter not implemented yet
 [FAIL] expected: 10
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py run tests/public\02_let_if.ml --scope=dynamic
-NOT IMPLEMENTED: parser not implemented yet
+NOT IMPLEMENTED: interpreter not implemented yet
 [FAIL] expected: 10
 
 === tests/public\03_scoping.ml
@@ -61,19 +61,19 @@ then scale(2) + 1
 else 0
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\03_scoping.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+(let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
+[PASS] expected: (let rate 3 (fun scale n (* n rate) (let rate 10 (if (and (< (call scale 2) 10) (not (== rate 0))) (+ (call scale 2) 1) 0))))
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py check tests/public\03_scoping.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: OK
+OK
+[PASS] expected: OK
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py run tests/public\03_scoping.ml --scope=static
-NOT IMPLEMENTED: parser not implemented yet
+NOT IMPLEMENTED: interpreter not implemented yet
 [FAIL] expected: 7
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py run tests/public\03_scoping.ml --scope=dynamic
-NOT IMPLEMENTED: parser not implemented yet
+NOT IMPLEMENTED: interpreter not implemented yet
 [FAIL] expected: 0
 
 === tests/public\04_type_error.ml
@@ -83,12 +83,12 @@ NOT IMPLEMENTED: parser not implemented yet
 if 1 < 2 then 3 else false
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\04_type_error.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: (if (< 1 2) 3 false)
+(if (< 1 2) 3 false)
+[PASS] expected: (if (< 1 2) 3 false)
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py check tests/public\04_type_error.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: TYPE ERROR
+TYPE ERROR: If branches must have matching types
+[PASS] expected: TYPE ERROR
 
 === tests/public\05_parse_error.ml
 # Missing 'in' after the let binding
@@ -96,7 +96,23 @@ NOT IMPLEMENTED: parser not implemented yet
 let x = 3 x + 1
 
 $ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\05_parse_error.ml
-NOT IMPLEMENTED: parser not implemented yet
-[FAIL] expected: PARSE ERROR at 3:11
+PARSE ERROR at 3:11: expected in
+[PASS] expected: PARSE ERROR at 3:11
 
-0/15 passed
+=== tests/public\power_check.ml
+# expect ast: (^ (^ 2 3) 2)
+2 ^ 3 ^ 2
+
+$ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\power_check.ml
+(^ (^ 2 3) 2)
+[PASS] expected: (^ (^ 2 3) 2)
+
+=== tests/public\variant_check.ml
+# expect ast: (max (% 10 3) (^ 2 3))
+max(10 % 3, 2 ^ 3)
+
+$ C:\Users\Asus\AppData\Local\Programs\Python\Python311\python.exe minilang.py ast tests/public\variant_check.ml
+(max (% 10 3) (^ 2 3))
+[PASS] expected: (max (% 10 3) (^ 2 3))
+
+11/17 passed
