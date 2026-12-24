@@ -217,6 +217,21 @@ $ C:\Program Files\Python312\python.exe minilang.py run tests/public\scoping_tes
 21
 [PASS] expected: 21
 
+=== tests/public\second_type_error.ml
+# Type error: adding an integer and a boolean
+# expect ast: (+ 5 true)
+# expect check: TYPE ERROR: Operator + requires two integers
+
+5 + true
+
+$ C:\Program Files\Python312\python.exe minilang.py ast tests/public\second_type_error.ml
+(+ 5 true)
+[PASS] expected: (+ 5 true)
+
+$ C:\Program Files\Python312\python.exe minilang.py check tests/public\second_type_error.ml
+TYPE ERROR: Operator + requires two integers
+[PASS] expected: TYPE ERROR: Operator + requires two integers
+
 === tests/public\variant_check.ml
 # expect ast: (max (% 10 3) (^ 2 3))
 max(10 % 3, 2 ^ 3)
@@ -225,4 +240,4 @@ $ C:\Program Files\Python312\python.exe minilang.py ast tests/public\variant_che
 (max (% 10 3) (^ 2 3))
 [PASS] expected: (max (% 10 3) (^ 2 3))
 
-33/33 passed
+35/35 passed
