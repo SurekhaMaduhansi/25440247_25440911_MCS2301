@@ -162,11 +162,17 @@ def evaluate(node: Node, env: dict, scope: str):
 
                 return left ** right
 
+
             if node.op == "%":
                 if right == 0:
                     raise RuntimeErrorML("Modulo by zero")
 
-                return left % right
+                remainder = abs(left) % abs(right)
+
+                if left < 0:
+                    remainder = -remainder
+
+                return remainder
 
         raise RuntimeErrorML(f"Unknown operator: {node.op}")
 
