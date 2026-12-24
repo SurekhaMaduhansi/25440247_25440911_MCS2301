@@ -7,6 +7,8 @@ Integer division rounds toward zero, so (0 - 7) / 2 is -3. Python's // rounds
 down (-7 // 2 is -4), so do not use it directly for negative operands.
 A negative exponent in ^ is a run-time error.
 """
+
+#Implement interpreter with static and dynamic scoping
 from .ast_nodes import (
     Node, Num, Bool, Var, BinOp,
     Not, Let, If, FunDef, Call, Neg, Max
