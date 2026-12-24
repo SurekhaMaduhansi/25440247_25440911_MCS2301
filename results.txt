@@ -99,6 +99,32 @@ $ C:\Program Files\Python312\python.exe minilang.py ast tests/public\05_parse_er
 PARSE ERROR at 3:11: expected in
 [PASS] expected: PARSE ERROR at 3:11
 
+=== tests/public\negative_modulo.ml
+
+# Negative modulo must have the sign of the first operand
+# expect ast: (% (- 0 7) 2)
+# expect check: OK
+# expect static: -1
+# expect dynamic: -1
+
+(0 - 7) % 2
+
+$ C:\Program Files\Python312\python.exe minilang.py ast tests/public\negative_modulo.ml
+(% (- 0 7) 2)
+[PASS] expected: (% (- 0 7) 2)
+
+$ C:\Program Files\Python312\python.exe minilang.py check tests/public\negative_modulo.ml
+OK
+[PASS] expected: OK
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\negative_modulo.ml --scope=static
+-1
+[PASS] expected: -1
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\negative_modulo.ml --scope=dynamic
+-1
+[PASS] expected: -1
+
 === tests/public\power_check.ml
 # expect ast: (^ (^ 2 3) 2)
 2 ^ 3 ^ 2
@@ -106,6 +132,90 @@ PARSE ERROR at 3:11: expected in
 $ C:\Program Files\Python312\python.exe minilang.py ast tests/public\power_check.ml
 (^ (^ 2 3) 2)
 [PASS] expected: (^ (^ 2 3) 2)
+
+=== tests/public\runtime_division_by_zero.ml
+# Runtime error test: division by zero
+# expect ast: (/ 5 0)
+# expect check: OK
+# expect static: RUNTIME ERROR: Division by zero
+# expect dynamic: RUNTIME ERROR: Division by zero
+
+5 / 0
+
+$ C:\Program Files\Python312\python.exe minilang.py ast tests/public\runtime_division_by_zero.ml
+(/ 5 0)
+[PASS] expected: (/ 5 0)
+
+$ C:\Program Files\Python312\python.exe minilang.py check tests/public\runtime_division_by_zero.ml
+OK
+[PASS] expected: OK
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\runtime_division_by_zero.ml --scope=static
+RUNTIME ERROR: Division by zero
+[PASS] expected: RUNTIME ERROR: Division by zero
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\runtime_division_by_zero.ml --scope=dynamic
+RUNTIME ERROR: Division by zero
+[PASS] expected: RUNTIME ERROR: Division by zero
+
+=== tests/public\scoping_test_1.ml
+
+# Original scoping test 1: addition with variable shadowing
+# expect ast: (let bonus 4 (fun addBonus x (+ x bonus) (let bonus 9 (call addBonus 2))))
+# expect check: OK
+# expect static: 6
+# expect dynamic: 11
+
+let bonus = 4 in
+let fun addBonus(x) = x + bonus in
+let bonus = 9 in
+addBonus(2)
+
+$ C:\Program Files\Python312\python.exe minilang.py ast tests/public\scoping_test_1.ml
+(let bonus 4 (fun addBonus x (+ x bonus) (let bonus 9 (call addBonus 2))))
+[PASS] expected: (let bonus 4 (fun addBonus x (+ x bonus) (let bonus 9 (call addBonus 2))))
+
+$ C:\Program Files\Python312\python.exe minilang.py check tests/public\scoping_test_1.ml
+OK
+[PASS] expected: OK
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\scoping_test_1.ml --scope=static
+6
+[PASS] expected: 6
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\scoping_test_1.ml --scope=dynamic
+11
+[PASS] expected: 11
+
+=== tests/public\scoping_test_2.ml
+
+# Original scoping test 2: multiplication with nested shadowing
+# expect ast: (let factor 2 (fun scaleUp n (* n factor) (let factor 5 (let factor 7 (call scaleUp 3)))))
+# expect check: OK
+# expect static: 6
+# expect dynamic: 21
+
+let factor = 2 in
+let fun scaleUp(n) = n * factor in
+let factor = 5 in
+let factor = 7 in
+scaleUp(3)
+
+$ C:\Program Files\Python312\python.exe minilang.py ast tests/public\scoping_test_2.ml
+(let factor 2 (fun scaleUp n (* n factor) (let factor 5 (let factor 7 (call scaleUp 3)))))
+[PASS] expected: (let factor 2 (fun scaleUp n (* n factor) (let factor 5 (let factor 7 (call scaleUp 3)))))
+
+$ C:\Program Files\Python312\python.exe minilang.py check tests/public\scoping_test_2.ml
+OK
+[PASS] expected: OK
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\scoping_test_2.ml --scope=static
+6
+[PASS] expected: 6
+
+$ C:\Program Files\Python312\python.exe minilang.py run tests/public\scoping_test_2.ml --scope=dynamic
+21
+[PASS] expected: 21
 
 === tests/public\variant_check.ml
 # expect ast: (max (% 10 3) (^ 2 3))
@@ -115,4 +225,4 @@ $ C:\Program Files\Python312\python.exe minilang.py ast tests/public\variant_che
 (max (% 10 3) (^ 2 3))
 [PASS] expected: (max (% 10 3) (^ 2 3))
 
-17/17 passed
+33/33 passed
