@@ -1,0 +1,87 @@
+
+(* MiniLang Grammar — Variant 7 and Variant 1 *)
+
+(* Start symbol *)
+program = expression ;
+
+(* Expressions *)
+expression =
+      let_construct
+    | if_expression
+    | or_expression ;
+
+(* A let construct starts with "let".
+   The next token distinguishes a function definition
+   from an ordinary variable binding. *)
+let_construct =
+    "let", (function_definition | let_binding) ;
+
+function_definition =
+    "fun", IDENT, "(", IDENT, ")",
+    "=", expression, "in", expression ;
+
+let_binding =
+    IDENT, "=", expression, "in", expression ;
+
+if_expression =
+    "if", expression, "then", expression,
+    "else", expression ;
+
+(* Boolean operators *)
+or_expression =
+    and_expression, { "or", and_expression } ;
+
+and_expression =
+    not_expression, { "and", not_expression } ;
+
+not_expression =
+      "not", not_expression
+    | comparison_expression ;
+
+(* Comparisons: at most one comparison operator *)
+comparison_expression =
+    additive_expression,
+    [ ("<" | "=="), additive_expression ] ;
+
+(* Arithmetic operators *)
+additive_expression =
+    multiplicative_expression,
+    { ("+" | "-"), multiplicative_expression } ;
+
+multiplicative_expression =
+    power_expression,
+    { ("*" | "/" | "%"), power_expression } ;
+
+(* Variant 7: exponentiation is left-associative.
+   Repeated operators are folded from left to right. *)
+power_expression =
+    primary_expression,
+    { "^", primary_expression } ;
+
+(* Primary expressions *)
+primary_expression =
+      INTEGER
+    | "true"
+    | "false"
+    | "(", expression, ")"
+    | identifier_expression ;
+
+(* Identifiers can represent variables or function calls.
+   max is a special two-argument construct. *)
+
+identifier_expression =
+      max_expression
+    | function_call
+    | IDENT ;
+
+max_expression =
+    "max", "(", expression, ",", expression, ")" ;
+
+function_call =
+    IDENT, "(", expression, ")" ;
+
+(* Identifier constraints:
+   - "max" is reserved for max_expression.
+   - Other identifiers can be function calls with one argument.
+   - A standalone IDENT represents a variable.
+*)

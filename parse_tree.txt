@@ -1,0 +1,189 @@
+
+MINILANG - PARSE TREES
+======================
+
+
+PARSE TREE 1: EXPONENTIATION AND ARITHMETIC EXPRESSION
+------------------------------------------------------
+
+Source:
+2 ^ 3 ^ 2 - 4 - 1 * 7
+
+[program
+  [expression
+    [or_expression
+      [and_expression
+        [not_expression
+          [comparison_expression
+            [additive_expression
+              [multiplicative_expression
+                [power_expression
+                  [primary_expression '2']
+                  '^'
+                  [primary_expression '3']
+                ]
+                '^'
+                [primary_expression '2']
+              ]
+              '-'
+              [multiplicative_expression
+                [power_expression
+                  [primary_expression '4']
+                ]
+              ]
+              '-'
+              [multiplicative_expression
+                [power_expression
+                  [primary_expression '1']
+                ]
+                '*'
+                [power_expression
+                  [primary_expression '7']
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+
+
+PARSE TREE 2: CONSTRUCT A - MAX EXPRESSION
+------------------------------------------
+
+Source:
+max(1 + 2, 3) * 2
+
+[program
+  [expression
+    [or_expression
+      [and_expression
+        [not_expression
+          [comparison_expression
+            [additive_expression
+              [multiplicative_expression
+                [power_expression
+                  [primary_expression
+                    [identifier_expression
+                      'max'
+                      '('
+                      [expression
+                        [or_expression
+                          [and_expression
+                            [not_expression
+                              [comparison_expression
+                                [additive_expression
+                                  [multiplicative_expression
+                                    [power_expression
+                                      [primary_expression '1']
+                                    ]
+                                  ]
+                                  '+'
+                                  [multiplicative_expression
+                                    [power_expression
+                                      [primary_expression '2']
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                      ','
+                      [expression
+                        [or_expression
+                          [and_expression
+                            [not_expression
+                              [comparison_expression
+                                [additive_expression
+                                  [multiplicative_expression
+                                    [power_expression
+                                      [primary_expression '3']
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                      ]
+                      ')'
+                    ]
+                  ]
+                ]
+                '*'
+                [power_expression
+                  [primary_expression '2']
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+
+
+PARSE TREE 3: CONSTRUCT B - MODULO EXPRESSION
+----------------------------------------------
+
+Source:
+7 % 3 * 2 + 1
+
+[program
+  [expression
+    [or_expression
+      [and_expression
+        [not_expression
+          [comparison_expression
+            [additive_expression
+              [multiplicative_expression
+                [power_expression
+                  [primary_expression '7']
+                ]
+                '%'
+                [power_expression
+                  [primary_expression '3']
+                ]
+                '*'
+                [power_expression
+                  [primary_expression '2']
+                ]
+              ]
+              '+'
+              [multiplicative_expression
+                [power_expression
+                  [primary_expression '1']
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ]
+]
+
+
+EXPLANATION
+-----------
+
+Tree 1 demonstrates operator precedence and associativity.
+Exponentiation (^) is left-associative according to the
+assignment variant. Multiplication has higher precedence
+than addition and subtraction. Subtraction is also
+left-associative.
+
+Tree 2 demonstrates Construct A, the max(e1, e2)
+expression. It shows how max accepts two expressions as
+arguments and how the resulting expression participates
+in a multiplication operation.
+
+Tree 3 demonstrates Construct B, the modulo (%) operator.
+It shows that modulo and multiplication have higher
+precedence than addition. The expression is grouped
+according to the grammar's operator precedence rules.
