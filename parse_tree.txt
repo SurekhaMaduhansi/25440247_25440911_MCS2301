@@ -21,9 +21,9 @@ Source:
                   [primary_expression '2']
                   '^'
                   [primary_expression '3']
+                  '^'
+                  [primary_expression '2']
                 ]
-                '^'
-                [primary_expression '2']
               ]
               '-'
               [multiplicative_expression
@@ -67,41 +67,25 @@ max(1 + 2, 3) * 2
                 [power_expression
                   [primary_expression
                     [identifier_expression
-                      'max'
-                      '('
-                      [expression
-                        [or_expression
-                          [and_expression
-                            [not_expression
-                              [comparison_expression
-                                [additive_expression
-                                  [multiplicative_expression
-                                    [power_expression
-                                      [primary_expression '1']
+                      [max_expression
+                        'max'
+                        '('
+                        [expression
+                          [or_expression
+                            [and_expression
+                              [not_expression
+                                [comparison_expression
+                                  [additive_expression
+                                    [multiplicative_expression
+                                      [power_expression
+                                        [primary_expression '1']
+                                      ]
                                     ]
-                                  ]
-                                  '+'
-                                  [multiplicative_expression
-                                    [power_expression
-                                      [primary_expression '2']
-                                    ]
-                                  ]
-                                ]
-                              ]
-                            ]
-                          ]
-                        ]
-                      ]
-                      ','
-                      [expression
-                        [or_expression
-                          [and_expression
-                            [not_expression
-                              [comparison_expression
-                                [additive_expression
-                                  [multiplicative_expression
-                                    [power_expression
-                                      [primary_expression '3']
+                                    '+'
+                                    [multiplicative_expression
+                                      [power_expression
+                                        [primary_expression '2']
+                                      ]
                                     ]
                                   ]
                                 ]
@@ -109,8 +93,26 @@ max(1 + 2, 3) * 2
                             ]
                           ]
                         ]
+                        ','
+                        [expression
+                          [or_expression
+                            [and_expression
+                              [not_expression
+                                [comparison_expression
+                                  [additive_expression
+                                    [multiplicative_expression
+                                      [power_expression
+                                        [primary_expression '3']
+                                      ]
+                                    ]
+                                  ]
+                                ]
+                              ]
+                            ]
+                          ]
+                        ]
+                        ')'
                       ]
-                      ')'
                     ]
                   ]
                 ]
@@ -167,23 +169,3 @@ Source:
     ]
   ]
 ]
-
-
-EXPLANATION
------------
-
-Tree 1 demonstrates operator precedence and associativity.
-Exponentiation (^) is left-associative according to the
-assignment variant. Multiplication has higher precedence
-than addition and subtraction. Subtraction is also
-left-associative.
-
-Tree 2 demonstrates Construct A, the max(e1, e2)
-expression. It shows how max accepts two expressions as
-arguments and how the resulting expression participates
-in a multiplication operation.
-
-Tree 3 demonstrates Construct B, the modulo (%) operator.
-It shows that modulo and multiplication have higher
-precedence than addition. The expression is grouped
-according to the grammar's operator precedence rules.
